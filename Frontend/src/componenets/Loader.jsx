@@ -1,9 +1,9 @@
-import React from 'react'
-
 const Loader = () => {
   return (
-    <div>Loader</div>
-  )
-}
+    <div className=" w-full h-screen flex items-center justify-center text-xl ">
+      Loading...
+    </div>
+  );
+};
 
-export default Loader
+export default Loader;

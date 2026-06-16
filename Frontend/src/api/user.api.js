@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-catch */
 import Axios from "./axios";
 
 export const getUserProfile = async () => {
@@ -5,7 +6,7 @@ export const getUserProfile = async () => {
         const response = await Axios.get("/user/profile");
         return response.data
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -16,10 +17,9 @@ export const updateUserProfile = async ({ username, email, token }) => {
                 Authorization: `Bearer ${token}`
             }
         })
-        console.log(response);
         return response.data;
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -32,6 +32,6 @@ export const updateUserPassword = async ({ currentPassword, newPassword, token }
         })
         return response.data;
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }

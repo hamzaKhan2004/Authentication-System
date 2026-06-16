@@ -5,10 +5,11 @@ import Profile from "./pages/Profile";
 import UpdateProfile from "./pages/UpdateProfile";
 import UpdatePassword from "./pages/UpdatePassword";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
+import Layout from "./componenets/Layout";
 
 const App = () => {
   return (
-    <div className="bg-zinc-900 text-zinc-200 h-screen w-full">
+    <Layout>
       <Routes>
         <Route path={"/signup"} element={<SignUp />} />
         <Route path={"/signin"} element={<Login />} />
@@ -39,7 +40,7 @@ const App = () => {
         />
         <Route />
       </Routes>
-    </div>
+    </Layout>
   );
 };
 

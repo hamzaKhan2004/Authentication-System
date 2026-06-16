@@ -25,7 +25,7 @@ export const useProfile = () => {
         setLoading(true);
         try {
             const data = await updateUserPassword({ currentPassword, newPassword, token });
-            setUser(data.user);
+
             return true;
         } catch (error) {
             console.log(error);

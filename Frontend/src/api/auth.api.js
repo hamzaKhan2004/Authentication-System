@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-catch */
 
 import Axios from "./axios";
 
@@ -8,7 +9,7 @@ export async function signUp({ username, email, password }) {
         });
         return response.data
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -17,7 +18,7 @@ export async function logIn({ email, password }) {
         const response = await Axios.post("/auth/sign-in", { email, password });
         return response.data;
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -26,7 +27,7 @@ export async function logOut() {
         const response = await Axios.get("/auth/logout")
         return response.data
     } catch (error) {
-        console.log(error);
+        throw error;
     }
 }
 
@@ -49,7 +50,7 @@ export async function refreshToken() {
     try {
 
         const response = await Axios.get("/auth/refresh-token")
-        
+
         return response.data
 
     } catch (err) {

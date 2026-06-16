@@ -2,6 +2,9 @@
 import React, { useState } from "react";
 import { useAuth } from "../hook/useAuth";
 import { useNavigate } from "react-router-dom";
+import Input from "../componenets/Input";
+import Button from "../componenets/Button";
+import Loader from "../componenets/Loader";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -11,29 +14,39 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) {
+      return <Loader />;
+    }
     const success = await handleSignIn({ email, password });
     if (success) {
       navigate("/profile");
     }
   };
-  if (loading) {
-    return <h1>Loading...</h1>;
-  }
+
   return (
     <div>
-      <h1>Sign In Form</h1>
-      <form onSubmit={handleSubmit}>
-        <input
+      <form
+        onSubmit={handleSubmit}
+        className="
+        w-96 
+        p-6 
+        shadow-lg 
+        rounded-xl 
+        space-y-4
+        "
+      >
+        <h1>Sign In Form</h1>
+        <Input
           type="email"
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="email"
+          placeholder="Enter Email"
         />
-        <input
+        <Input
           type="password"
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="password"
+          placeholder="Enter Password"
         />
-        <button>Submit</button>
+        <Button type="click">Submit</Button>
       </form>
     </div>
   );

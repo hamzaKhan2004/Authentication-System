@@ -2,6 +2,10 @@
 import React, { useState } from "react";
 import { useProfile } from "../hook/useProfile";
 import { useNavigate } from "react-router-dom";
+import Card from "../componenets/Card";
+import Input from "../componenets/Input";
+import Button from "../componenets/Button";
+import Loader from "../componenets/Loader";
 
 const UpdatePassword = () => {
   const { loading, handlePasswordUpdate } = useProfile();
@@ -10,7 +14,10 @@ const UpdatePassword = () => {
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault;
+    e.preventDefault();
+    if (loading) {
+      return <Loader />;
+    }
     const success = await handlePasswordUpdate({
       currentPassword,
       newPassword,
@@ -18,31 +25,30 @@ const UpdatePassword = () => {
     if (success) {
       navigate("/signin");
     }
-    if (loading) {
-      return <h1>Loading...</h1>;
-    }
   };
   return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <span>
-          Current Password :{" "}
-          <input
-            type="password"
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            placeholder="Enter Current Password"
-          />
-        </span>
-        <span>
-          New Password :{" "}
-          <input
-            type="password"
-            onChange={(e) => setNewPassword(e.target.value)}
-            placeholder="Enter New Password"
-          />
-        </span>
-        <button>Update Password</button>
-      </form>
+    <div className="h-screen w-full p-1">
+      <Card className="mt-5">
+        <form onSubmit={handleSubmit}>
+          <span>
+            Current Password :{" "}
+            <Input
+              type="password"
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter Current Password"
+            />
+          </span>
+          <span>
+            New Password :{" "}
+            <Input
+              type="password"
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="Enter New Password"
+            />
+          </span>
+          <Button type="click">Update Password</Button>
+        </form>
+      </Card>
     </div>
   );
 };
