@@ -1,3 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f5f1;
+  --fg: #0b0b0f;
+  --muted: #6b6b76;
+  --card: rgba(255, 255, 255, 0.6);
+  --border: rgba(10, 10, 15, 0.08);
+  --accent: #6366f1;
+  --accent-2: #ec4899;
+}
+.dark {
+  --bg: #07070b;
+  --fg: #f4f4f6;
+  --muted: #9a9aa8;
+  --card: rgba(20, 20, 28, 0.55);
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", sans-serif;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Aurora background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.55;
+}
+.aurora::before {
+  background: radial-gradient(circle, #6366f1, transparent 60%);
+  top: -20%;
+  left: -10%;
+  animation: float1 14s ease-in-out infinite;
+}
+.aurora::after {
+  background: radial-gradient(circle, #ec4899, transparent 60%);
+  bottom: -25%;
+  right: -15%;
+  animation: float2 18s ease-in-out infinite;
+}
+@keyframes float1 {
+  50% {
+    transform: translate(10vw, 8vh) scale(1.1);
+  }
+}
+@keyframes float2 {
+  50% {
+    transform: translate(-8vw, -6vh) scale(1.15);
+  }
+}
+
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.btn-shine:hover::after {
+  left: 150%;
+}
+
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade {
+  animation: toastSlide 0.35s ease;
+}

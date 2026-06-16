@@ -1,13 +1,12 @@
 import Navbar from "./Navbar";
 
-const Layout = ({ children }) => {
-  return (
-    <div className="min-h-screen dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700">
-      <Navbar />
-
-      <main className="flex justify-center items-center p-5">{children}</main>
-    </div>
-  );
-};
-
+const Layout = ({ children }) => (
+  <div className={`min-h-screen relative w-full overflow-hidden`}>
+    <div className="aurora" />
+    <Navbar />
+    <main className="flex justify-center items-center px-5 py-10 min-h-[calc(100vh-100px)]">
+      {children}
+    </main>
+  </div>
+);
 export default Layout;

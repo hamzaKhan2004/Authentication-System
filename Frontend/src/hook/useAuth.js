@@ -2,8 +2,10 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { getMe, logIn, logOut, refreshToken, signUp } from "../api/auth.api";
-
+import { useToast } from "./useToast"
 export const useAuth = () => {
+
+    const { showToast } = useToast();
     const context = useContext(AuthContext);
 
     const { user, setUser, loading, setLoading, token, setToken } = context;
@@ -45,8 +47,16 @@ export const useAuth = () => {
             await logOut();
             setUser(null);
             setToken(null);
+            showToast(
+                "Logout Successful",
+                "success"
+            );
             return true;
         } catch (error) {
+            showToast(
+                "Something went wrong",
+                "error"
+            );
             return false;
         } finally {
             setLoading(false)
